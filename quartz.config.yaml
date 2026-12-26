@@ -1,0 +1,5 @@
+extends: default
+configuration:
+  pageTitle: Kyoma 的数字花园
+  baseUrl: kyomahououin.github.io/Digital-Garden
+  locale: zh-CN
