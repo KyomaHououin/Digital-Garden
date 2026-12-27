@@ -24,6 +24,9 @@ jobs:
           upload-pages-artifact: "false"
       - name: Preserve HTML content type for the standalone circuit reader
         run: |
+          # Quartz SPA navigation skips scripts in standalone documents.
+          find _site -name '*.html' -type f -exec sed -i 's|href="https://kyomahououin.github.io/Digital-Garden/circuits/reader.html|data-router-ignore="true" href="https://kyomahououin.github.io/Digital-Garden/circuits/reader.html|g' {} +
+          grep -q 'data-router-ignore="true" href="https://kyomahououin.github.io/Digital-Garden/circuits/reader.html' _site/index.html
           install -Dm644 standalone/reader.html _site/circuits/reader.html
           test ! -f _site/circuits/reader
       - uses: actions/upload-pages-artifact@v5
