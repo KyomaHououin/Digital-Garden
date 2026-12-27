@@ -2,7 +2,13 @@
 title: Kyoma 的数字花园
 ---
 
-我是 [KyomaHououin](https://github.com/KyomaHououin)。这里收录我在学习编程时，靠画图、手算和写代码想明白的问题。
+我是 [KyomaHououin](https://github.com/KyomaHououin)。这里收录我在学习编程和电路时，靠画图、手算和写代码想明白的问题。
+
+## 电路分析
+
+**[[circuits/index|电路分析 · 七章复习笔记]]**　[直接阅读](https://kyomahououin.github.io/Digital-Garden/circuits/reader.html)
+
+换路的一瞬间，哪些量会变？从电容、电感出发，沿着暂态、相量和频谱一路读到系统函数。附交互曲线与 41 道自测。
 
 ## 动态规划笔记
 
