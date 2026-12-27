@@ -19,6 +19,16 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: quartz-community/action@5a79ed0f6438425b136d756544bee8fc106fb564 # v1
+        with:
+          output: _site
+          upload-pages-artifact: "false"
+      - name: Preserve HTML content type for the standalone circuit reader
+        run: |
+          install -Dm644 standalone/reader.html _site/circuits/reader.html
+          test ! -f _site/circuits/reader
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
   deploy:
     needs: build
     environment:
