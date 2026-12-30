@@ -137,33 +137,31 @@ dfs("", input())
 
 输入 3，答案是 5。把所有可能列出来，就是 `123、132、213、231、321`。为什么没有 `312`？要先弹出 3，就得先把 1、2、3 全压进去。此时 2 挡在 1 上面，下一位只能是 2。
 
-### 补充解法：记忆化递归
+### 普通递归：下一步入栈还是出栈？
 
-全排列要打印每条路径，这道题只求数量。固定入栈顺序且元素互异时，每个合法输出都对应唯一的操作序列。要弹出的数如果还没入栈，就必须一直压到它出现，然后立刻弹出它。
+用 `wait` 表示还有几个数等着入栈，`size` 表示栈里有几个数。
 
-用 `wait` 表示还有几个数没入栈，`size` 表示当前栈里有几个数。只要这两个数相同，后续合法操作的数量就一样。
+- 还有数没入栈，就可以压入下一个数。
+- 栈里有数，就可以弹出栈顶。
+- 当 `wait == 0` 时，剩下的数只能按栈顶到栈底的顺序弹出，所以返回 1。
+
+固定入栈顺序且元素互异时，每个合法的输出序列都对应唯一的操作过程。因此，把两条分支的方案数相加就行了。
 
 ```python
-from functools import lru_cache
+def dfs(wait, size):
+    if wait == 0:
+        return 1
+
+    total = dfs(wait - 1, size + 1)  # 入栈
+    if size > 0:
+        total += dfs(wait, size - 1)  # 出栈
+    return total
 
 
-def count_sequences(n):
-    @lru_cache(maxsize=None)
-    def dfs(wait, size):
-        if wait == 0:
-            return 1  # 只剩按顺序弹空栈这一种走法
-
-        total = dfs(wait - 1, size + 1)  # 入栈
-        if size > 0:
-            total += dfs(wait, size - 1)  # 出栈
-        return total
-
-    return dfs(n, 0)
-
-
-print(count_sequences(int(input())))
+n = int(input())
+print(dfs(n, 0))
 ```
 
-每个状态最多有两个分支。缓存后只需计算 $O(n^2)$ 个状态，时间和缓存空间都是 $O(n^2)$。
+普通递归会重复计算相同的 `(wait, size)`，时间复杂度是指数级。每个数最多入栈、出栈各一次，递归深度不超过 $2n+1$，所以辅助空间复杂度为 $O(n)$。
 
 延伸阅读：[[recursion|从打印数字到汉诺塔，理解递归]] · [[dp-1|动态规划（一）：从爬楼梯到石子合并]]
